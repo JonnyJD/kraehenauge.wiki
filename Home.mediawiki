@@ -1,11 +1,11 @@
 = Krähenauge =
 
-Das [source:crow_eye Krähenauge] ist ein Client-Programm, dass die Spielseiten an den Server sendet und für den eigenen Rechner abändert. Es ist momentan ein [http://de.wikipedia.org/wiki/Greasemonkey Greasemonkeyscript]. Diese Skripte kann man auch in ein Firefox plugin importieren wenn man z.B. den kskscanner im client zu benutzen.
+Das Krähenauge ist ein Client-Programm, dass die Spielseiten an den Server sendet und für den eigenen Rechner abändert. Es ist momentan ein [http://de.wikipedia.org/wiki/Greasemonkey Greasemonkeyscript]. Diese Skripte kann man auch in ein Firefox plugin importieren wenn man z.B. den kskscanner im client zu benutzen.
 
-Es kommuniziert mit dem ["kskscanner"] durch die Greasemonkey-Funktion [http://wiki.greasespot.net/GM_xmlhttpRequest GM_xmlhttpRequest]. Das heisst gleichzeitig auch, dass die Opera Kompatibilität gestorben ist wenn nicht enorm rumgehackt wird, da das normale XMLHttpRequest keine fremden Domains anfragen kann, was unser KSK-Server in dem Fall ist. Damit läuft das Auge nurnoch auf dem Firefox.
+Es kommuniziert mit dem [https://github.com/JonnyJD/kraehenscanner/wiki kskscanner] durch die Greasemonkey-Funktion [http://wiki.greasespot.net/GM_xmlhttpRequest GM_xmlhttpRequest]. Das heisst gleichzeitig auch, dass die Opera Kompatibilität gestorben ist wenn nicht enorm rumgehackt wird, da das normale XMLHttpRequest keine fremden Domains anfragen kann, was unser KSK-Server in dem Fall ist. Damit läuft das Auge nurnoch auf dem Firefox.
 
 Ab [source:auge/tags/release-1.2 Version 1.2] sendet das Auge automatisch Dorfdaten aus den Armee- und Turmsichten an Skripte der Krähenkarte. Es wird nach einer Authentifizierung gefragt.
-In Zukunft werden die Daten allgemein an das ["Krähennest"] gesendet, dass diese unter Umständen noch an alte Kartenskripte weiterleitet.
+In Zukunft werden die Daten allgemein an das [https://github.com/JonnyJD/kraehennest/wiki Krähennest] gesendet, dass diese unter Umständen noch an alte Kartenskripte weiterleitet.
 
 Es gibt eine '''[http://doc.kraehen.org/tools JSDoc Dokumentation] des Krähenauges'''.
 

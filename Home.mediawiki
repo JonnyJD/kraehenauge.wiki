@@ -1,0 +1,40 @@
+= Krähenauge =
+
+Das [source:crow_eye Krähenauge] ist ein Client-Programm, dass die Spielseiten an den Server sendet und für den eigenen Rechner abändert. Es ist momentan ein [http://de.wikipedia.org/wiki/Greasemonkey Greasemonkeyscript]. Diese Skripte kann man auch in ein Firefox plugin importieren wenn man z.B. den kskscanner im client zu benutzen.
+
+Es kommuniziert mit dem ["kskscanner"] durch die Greasemonkey-Funktion [http://wiki.greasespot.net/GM_xmlhttpRequest GM_xmlhttpRequest]. Das heisst gleichzeitig auch, dass die Opera Kompatibilität gestorben ist wenn nicht enorm rumgehackt wird, da das normale XMLHttpRequest keine fremden Domains anfragen kann, was unser KSK-Server in dem Fall ist. Damit läuft das Auge nurnoch auf dem Firefox.
+
+Ab [source:auge/tags/release-1.2 Version 1.2] sendet das Auge automatisch Dorfdaten aus den Armee- und Turmsichten an Skripte der Krähenkarte. Es wird nach einer Authentifizierung gefragt.
+In Zukunft werden die Daten allgemein an das ["Krähennest"] gesendet, dass diese unter Umständen noch an alte Kartenskripte weiterleitet.
+
+Es gibt eine '''[http://doc.kraehen.org/tools JSDoc Dokumentation] des Krähenauges'''.
+
+== Opera-Kompatibilität ==
+
+Damit das Externe- (oder TW-) Auge in Opera funktioniert benötigt muss man [http://my.opera.com/xErath/homes/files/a-lib-stacktrace.js a-lib-stacktrace.js] und [http://my.opera.com/xErath/homes/files/a-lib-xmlhttp-cd.js a-lib-xmlhttp-cd.js] von [http://my.opera.com/community/forums/topic.dml?id=155224 my.opera] installieren.
+Opera-kompatibel ist die TW-Edition ab Version 0.8. Obige Cross-Origin-XHR-Erweiterung ist aber leider seit Aug 2011 unmaintained.
+
+Damit auch das normale Auge mit all den Links funktioniert benötigt man noch [http://www.howtocreate.co.uk/operaStuff/userjs/aagmfunctions.js aagmfunctions.js] von [http://www.howtocreate.co.uk/operaStuff/userJavaScript.html howtocreate.co.uk].
+
+== Android ==
+
+Generell funktioniert das Auge auch auf Android mit der Tampermonkey-App. Leider dann aber auch nur im eher rudimentären Browser der App, nicht im "richtigen" Browser. http://iradar.blogspot.com/2011/07/tampermonkey-finally-brings.html
+
+== Tests ==
+
+Wenn ihr Testseiten im Auge anschaut solltet ihr das möglichst dann nicht an den Hauptserver senden, damit die Datenbank keine Bogusinformationen bekommt. Wenn ihr das Auge direkt aus dem Repository laufen lasst (siehe unten), dann solltet ihr '''`make test`''' dort im Verzeichnis machen, damit auf test.kraehen.org umgeleitet wird. Habt ihr zu Hause auch einen Testserver installiert, könnt ihr auch `make local` machen. Bevor ihr Änderungen eincheckt solltet ihr mit `make` wieder den normalen Server in das Skript schreiben. Es sei auch der Regressionstest `make regress` erwähnt.
+
+Wenn man sich Auge per SVN herunterläd, kann man über die [source:auge/trunk/Makefile Makefile] verschiedene Testeinstellungen automatisieren. Damit dies funktioniert muss das Auge direkt in die Browsereinstellungen auschecken (erst Auge installieren, dann im entstandenen Ordner auschecken, weil das sonst nicht funktioniert).
+In Linux geht das auch einfacher: man ersetzt das installierte Krähenauge einfach mit einem Link zum Krähenauge im SVN workpath.
+Bei jeder Änderung der `@include`-Einstellungen muss das Auge aber wieder manuell installiert werden um dann wieder mit einem Link oder der workspaceversion überschrieben zu werden.
+
+Damit der Regressionstest klappt muss man wegen [http://github.com/greasemonkey/greasemonkey/issues/closed/#issue/1000 Issue#1000] seit Greasemonkey 0.8.2
+in `about:config` die Einstellung `greasemonkey.fileIsGreaseable` auf `true` setzen um das Krähenauge auch auf lokale Dateien anzusetzen.
+Man sollte dann jedoch SEHR genau schauen welche Skripte man installiert und installiert hat, da dies ein Sicherheitsrisiko darstellt wenn andere Skripte das auch machen können, wenn sie `file://` in den `@includes` haben!
+
+== Code-Herkunft ==
+
+Der Code stammt momentan zu 99 % von jonnyjd. Es gibt eigentlich nur ein paar Kommentare die noch von neorizer sind: [28] (Der untere Teil ist weggefallen).
+
+Ideen zur Ressourcenauswertung kommen von Baracaleus (ex-UfR), aber der Code wurde komplett neu geschrieben.
+Siehe dazu: [97], #15 und #19.
